@@ -11,18 +11,19 @@ jobs:
       - name: Paleisti testą
         run: ./oras-testas.sh
         working-directory: failai
-  
+
   ribu-testai:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: paleisti testa
+      - name: Paleisti ribų testą
         run: ./ribu-testas.sh
         working-directory: failai
 
   diegimas:
-    runs on: ubuntu-latest
+    runs-on: ubuntu-latest
     needs: [testai, ribu-testai]
     steps:
       - name: Diegimas
         run: echo "Diegimas atliktas"
+
